@@ -45,9 +45,9 @@ namespace TheBleedingDeacons.Unity.Models
 		public List<int> OfficersAttendingIds { get; init; } = [];
 
 		/// <summary>
-		/// Officer details with ID and name.
+		/// Officer details with position, and the name of whoever held it.
 		/// </summary>
-		public List<IntergroupMeetingAttendee> OfficersAttending { get; init; } = [];
+		public List<IntergroupMeetingOfficer> OfficersAttending { get; init; } = [];
 
 		/// <summary>
 		/// Array of group post IDs attending the meeting (maps to ACF field: attending_groups).
