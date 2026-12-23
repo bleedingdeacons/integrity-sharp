@@ -37,10 +37,9 @@ public sealed class ContractTests : IDisposable
 		["list-members-masked"] = Call(c => c.GetMembersAsync(page: 1, perPage: 500), MemberGaps),
 		["list-intergroup-meetings"] = Call(
 			c => c.GetIntergroupMeetingsAsync(page: 1, perPage: 500),
-			"officers_attending.name: read, not sent",
-			"officers_attending.officer_id: sent, not read",
-			"officers_attending.officer_name: sent, not read",
-			"officers_attending.position_name: sent, not read"),
+			"officers_attending.officer_id: read, not sent", // These three are left out when there is no attendance record.
+			"officers_attending.officer_name: read, not sent",
+			"officers_attending.position_name: read, not sent"),
 		["create-member"] = Call(c => c.CreateMemberAsync(NewMember()), MemberGaps),
 		["update-member"] = Call(
 			c => c.UpdateMemberAsync(401, new UpdateMemberRequest
