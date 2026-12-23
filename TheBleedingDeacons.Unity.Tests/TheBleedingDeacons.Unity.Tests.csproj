@@ -28,4 +28,7 @@
     <ProjectReference Include="..\TheBleedingDeacons.Unity.Client\TheBleedingDeacons.Unity.Client.csproj" />
     <ProjectReference Include="..\TheBleedingDeacons.Unity.Models\TheBleedingDeacons.Unity.Models.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Fixtures\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
