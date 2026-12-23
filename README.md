@@ -57,6 +57,18 @@ Alternatively, every release also attaches the `.nupkg` to its
 Download it into a folder and add that folder as a package source — no token
 required.
 
+## Interfaces
+
+`UnityRestSharp` does everything. Code that uses only part of it can ask for that
+part, and be tested with a small fake:
+
+| Interface | For |
+| --- | --- |
+| `IUnityReader` | Reading the lists a local copy is filled from |
+| `IMemberWriter` | Creating and changing members, and recording consent |
+| `IAttendanceWriter` | Registering groups and officers at an intergroup meeting |
+| `IUnityWriter` | Both writers as one, so that everything goes to the same site |
+
 ## Releasing
 
 `ci.yml` runs on every push and PR to `main`. `release.yml` runs on a version tag:
