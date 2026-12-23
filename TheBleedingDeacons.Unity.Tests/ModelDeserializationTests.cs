@@ -201,8 +201,11 @@ public class ModelDeserializationTests
 			"date": "2026-03-15",
 			"group_attendee_ids": [1, 2],
 			"group_attendees": [ { "id": 1, "name": "Group A" } ],
-			"officers_attending_ids": [7],
-			"officers_attending": [ { "id": 7, "name": "Treasurer" } ],
+			"officers_attending_ids": [7, 8],
+			"officers_attending": [
+				{ "id": 7, "officer_id": 7, "officer_name": "Alex T", "position_name": "Treasurer" },
+				{ "id": 8 }
+			],
 			"updated": ""
 		}
 		""";
@@ -212,8 +215,11 @@ public class ModelDeserializationTests
 		Assert.NotNull(im);
 		Assert.Equal("March Intergroup", im!.Title);
 		Assert.Equal(2, im.GroupAttendeeIds.Count);
-		Assert.Single(im.GroupAttendees);
-		Assert.Single(im.OfficersAttending);
+		Assert.Equal("Group A", Assert.Single(im.GroupAttendees).Name);
+		Assert.Equal(["Alex T", string.Empty], im.OfficersAttending.Select(o => o.OfficerName), StringComparer.Ordinal);
+		Assert.Equal(["Alex T", string.Empty], im.OfficersAttending.Select(o => o.Name), StringComparer.Ordinal);
+		Assert.Equal(["Treasurer", string.Empty], im.OfficersAttending.Select(o => o.PositionName), StringComparer.Ordinal);
+		Assert.Equal([(7, 7), (8, 0)], im.OfficersAttending.Select(o => (o.Id, o.OfficerId)));
 		Assert.Null(im.Updated);
 	}
 

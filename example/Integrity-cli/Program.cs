@@ -528,7 +528,7 @@ if (intergroupMeetings.Success && intergroupMeetings.Data != null)
 			Console.WriteLine($"    Officers Attending:");
 			foreach (var officer in meeting.OfficersAttending.Take(3))
 			{
-				Console.WriteLine($"      - {officer.Name}");
+				Console.WriteLine($"      - {officer.OfficerName} ({officer.PositionName})");
 			}
 
 			if (meeting.OfficersAttending.Count > 3)
