@@ -33,14 +33,14 @@ public sealed class ContractTests : IDisposable
 			"meeting_ids: read, not sent"), // Sent in place of meetings when they are not expanded.
 		["list-positions"] = Call(c => c.GetPositionsAsync(page: 1, perPage: 500)),
 		["list-positions-page-2"] = Call(c => c.GetPositionsAsync(page: 2, perPage: 2)),
-		["list-members"] = Call(c => c.GetMembersAsync(page: 1, perPage: 500), MemberGaps),
-		["list-members-masked"] = Call(c => c.GetMembersAsync(page: 1, perPage: 500), MemberGaps),
+		["list-members"] = Call(c => c.GetMembersAsync(page: 1, perPage: 500)),
+		["list-members-masked"] = Call(c => c.GetMembersAsync(page: 1, perPage: 500)),
 		["list-intergroup-meetings"] = Call(
 			c => c.GetIntergroupMeetingsAsync(page: 1, perPage: 500),
 			"officers_attending.officer_id: read, not sent", // These three are left out when there is no attendance record.
 			"officers_attending.officer_name: read, not sent",
 			"officers_attending.position_name: read, not sent"),
-		["create-member"] = Call(c => c.CreateMemberAsync(NewMember()), MemberGaps),
+		["create-member"] = Call(c => c.CreateMemberAsync(NewMember())),
 		["update-member"] = Call(
 			c => c.UpdateMemberAsync(401, new UpdateMemberRequest
 			{
@@ -56,8 +56,7 @@ public sealed class ContractTests : IDisposable
 				IsGsr = false,
 				IntergroupPositionId = 0,
 				IntergroupPositionRotation = string.Empty,
-			}),
-			MemberGaps),
+			})),
 		["update-member-not-found"] = Call(c => c.UpdateMemberAsync(999, new UpdateMemberRequest { AnonymousName = "Nobody" })),
 		["record-compliance"] = Call(
 			c => c.RecordComplianceAsync(402, new RecordComplianceRequest
@@ -67,15 +66,11 @@ public sealed class ContractTests : IDisposable
 				Version = "2.1",
 				Method = "register-app",
 				PolicyId = 601,
-			}),
-			MemberGaps),
+			})),
 		["record-compliance-withdrawn"] = Call(
-			c => c.RecordComplianceAsync(401, new RecordComplianceRequest { Accepted = false, AcceptedAt = "2026-07-01T18:45:00.0000000Z" }),
-			MemberGaps),
+			c => c.RecordComplianceAsync(401, new RecordComplianceRequest { Accepted = false, AcceptedAt = "2026-07-01T18:45:00.0000000Z" })),
 		["register-group"] = Call(
-			c => c.RegisterGroupAsync(502, groupId: 101, memberId: 401, gsrName: "Alex T", gsrProxy: true, gsrProxyName: "Pat P"),
-			"meeting_label: read, not sent",
-			"member_name: read, not sent"),
+			c => c.RegisterGroupAsync(502, groupId: 101, memberId: 401, gsrName: "Alex T", gsrProxy: true, gsrProxyName: "Pat P")),
 		["register-group-already-registered"] = Call(
 			c => c.RegisterGroupAsync(501, groupId: 101, memberId: 401, gsrName: "Alex T")),
 		["unregister-group"] = Call(
@@ -84,17 +79,13 @@ public sealed class ContractTests : IDisposable
 			"gsr_proxy: read, not sent",
 			"gsr_proxy_name: read, not sent",
 			"meeting_group: read, not sent",
-			"meeting_label: read, not sent",
-			"member_id: read, not sent",
-			"member_name: read, not sent"),
+			"member_id: read, not sent"),
 		["register-officer"] = Call(
-			c => c.RegisterOfficerAsync(502, officerId: 401, positionName: "Treasurer", officerName: "Alex T"),
-			"meeting_label: read, not sent"),
+			c => c.RegisterOfficerAsync(502, officerId: 401, positionName: "Treasurer", officerName: "Alex T")),
 		["register-officer-already-registered"] = Call(
 			c => c.RegisterOfficerAsync(501, officerId: 401, positionName: "Treasurer", officerName: "Alex T")),
 		["unregister-officer"] = Call(
 			c => c.UnregisterOfficerAsync(501, officerId: 401),
-			"meeting_label: read, not sent",
 			"officer_name: read, not sent",
 			"position_name: read, not sent"),
 	};
@@ -112,13 +103,6 @@ public sealed class ContractTests : IDisposable
 	}
 
 	public static TheoryData<string> ExchangeNames => new(Exchanges.Keys);
-
-	private static string[] MemberGaps =>
-	[
-		"email: read, not sent",
-		"home_group: read, not sent",
-		"private_name: read, not sent",
-	];
 
 	public void Dispose()
 	{
@@ -160,7 +144,7 @@ public sealed class ContractTests : IDisposable
 		await AssertRequestAsync(fixture["request"]!);
 		Assert.Equal((int)fixture["response"]!["status"]!, actual.StatusCode);
 
-		string[][] knownGaps = [MemberGaps, Exchanges["register-group"].KnownGaps, []];
+		string[][] knownGaps = [[], Exchanges["register-group"].KnownGaps, []];
 		var expected = fixture["response"]!["body"]!["responses"]!.AsArray();
 		Assert.Equal(expected.Count, actual.Responses.Count);
 		for (var i = 0; i < expected.Count; i++)

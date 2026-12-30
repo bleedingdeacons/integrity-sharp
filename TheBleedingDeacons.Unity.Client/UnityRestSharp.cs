@@ -298,14 +298,12 @@ public sealed class UnityRestSharp : IUnityReader, IUnityWriter, IDisposable
 	/// <param name="perPage">Results per page (default: 100, max: 500).</param>
 	/// <param name="search">Search term to filter members.</param>
 	/// <param name="homeGroupId">Filter by home group ID.</param>
-	/// <param name="expandHomeGroup">When true, includes full home group data instead of just ID.</param>
 	/// <param name="cancellationToken">Cancellation token.</param>
 	public async Task<ApiResponse<List<Member>>> GetMembersAsync(
 		int page = 1,
 		int perPage = 100,
 		string? search = null,
 		int? homeGroupId = null,
-		bool expandHomeGroup = false,
 		CancellationToken cancellationToken = default)
 	{
 		var queryParams = new List<string>
@@ -320,9 +318,6 @@ public sealed class UnityRestSharp : IUnityReader, IUnityWriter, IDisposable
 		if (homeGroupId.HasValue)
 			queryParams.Add($"home_group_id={homeGroupId.Value}");
 
-		if (expandHomeGroup)
-			queryParams.Add("expand=home_group");
-
 		var url = $"{_baseUrl}/wp-json/integrity/v1/members?{string.Join("&", queryParams)}";
 		return await GetAsync<List<Member>>(url, cancellationToken).ConfigureAwait(false);
 	}
@@ -331,17 +326,12 @@ public sealed class UnityRestSharp : IUnityReader, IUnityWriter, IDisposable
 	/// Gets a single member by ID.
 	/// </summary>
 	/// <param name="id">Member ID.</param>
-	/// <param name="expandHomeGroup">When true, includes full home group data instead of just ID.</param>
 	/// <param name="cancellationToken">Cancellation token.</param>
 	public async Task<ApiResponse<Member>> GetMemberAsync(
 		int id,
-		bool expandHomeGroup = false,
 		CancellationToken cancellationToken = default)
 	{
 		var url = $"{_baseUrl}/wp-json/integrity/v1/members/{id}";
-
-		if (expandHomeGroup)
-			url += "?expand=home_group";
 
 		return await GetAsync<Member>(url, cancellationToken).ConfigureAwait(false);
 	}

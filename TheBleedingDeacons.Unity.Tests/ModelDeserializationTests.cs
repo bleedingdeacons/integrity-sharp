@@ -117,14 +117,12 @@ public class ModelDeserializationTests
 	}
 
 	[Fact]
-	public void Member_DeserializesAllFieldsIncludingNestedHomeGroup()
+	public void Member_DeserializesAllFieldsIntegritySends()
 	{
 		const string Json = """
 		{
 			"id": 3,
-			"private_name": "John Smith",
 			"anonymous_name": "John S",
-			"email": "int@example.test",
 			"personal_email": "john@example.test",
 			"mobile_number": "0700 900000",
 			"show_anonymous_name": true,
@@ -132,7 +130,6 @@ public class ModelDeserializationTests
 			"anonymous_profile": "A responder",
 			"home_group_id": 5,
 			"home_group_name": "Tuesday Group",
-			"home_group": { "id": 5, "title": "Tuesday Group" },
 			"is_gsr": true,
 			"meeting_po": "PO1",
 			"intergroup_position_id": 9,
@@ -151,7 +148,7 @@ public class ModelDeserializationTests
 		Assert.Equal("john@example.test", member.PersonalEmail);
 		Assert.True(member.ShowAnonymousName);
 		Assert.Equal(5, member.HomeGroupId);
-		Assert.Equal("Tuesday Group", member.HomeGroup?.Title);
+		Assert.Equal("Tuesday Group", member.HomeGroupName);
 		Assert.True(member.IsGsr);
 		Assert.Equal("Treasurer", member.IntergroupPositionName);
 		Assert.NotNull(member.GdprCompliance);

@@ -462,8 +462,8 @@ public class UnityRestSharpTests : IDisposable
 	{
 		var members = new[]
 		{
-			new { id = 1, private_name = "John D.", anonymous_name = "John D.", email = "john@test.com", home_group_id = 10 },
-			new { id = 2, private_name = "Jane S.", anonymous_name = "Jane S.", email = "jane@test.com", home_group_id = 20 }
+			new { id = 1, anonymous_name = "John D.", personal_email = "john@test.com", home_group_id = 10 },
+			new { id = 2, anonymous_name = "Jane S.", personal_email = "jane@test.com", home_group_id = 20 }
 		};
 
 		_mockHandler.SetupResponse("/members", HttpStatusCode.OK, new
@@ -478,7 +478,7 @@ public class UnityRestSharpTests : IDisposable
 		Assert.True(result.Success);
 		Assert.NotNull(result.Data);
 		Assert.Equal(2, result.Data.Count);
-		Assert.Equal("John D.", result.Data[0].PrivateName);
+		Assert.Equal("John D.", result.Data[0].AnonymousName);
 	}
 
 	[Fact]
@@ -498,28 +498,12 @@ public class UnityRestSharpTests : IDisposable
 	}
 
 	[Fact]
-	public async Task GetMembersAsync_Should_Include_Expand_HomeGroup()
-	{
-		_mockHandler.SetupResponse("/members", HttpStatusCode.OK, new
-		{
-			success = true,
-			data = new List<Member>(),
-			meta = new { total = 0, page = 1, per_page = 100, total_pages = 0 }
-		});
-
-		await _client.GetMembersAsync(expandHomeGroup: true);
-
-		var url = _mockHandler.LastRequest!.RequestUri!.ToString();
-		Assert.True(url.Contains("expand=home_group", StringComparison.Ordinal));
-	}
-
-	[Fact]
 	public async Task GetMemberAsync_Should_Return_Single_Member()
 	{
 		_mockHandler.SetupResponse("/members/5", HttpStatusCode.OK, new
 		{
 			success = true,
-			data = new { id = 5, private_name = "Bob R.", anonymous_name = "Bob R.", email = "bob@test.com" }
+			data = new { id = 5, anonymous_name = "Bob R.", personal_email = "bob@test.com" }
 		});
 
 		var result = await _client.GetMemberAsync(5);
@@ -527,22 +511,7 @@ public class UnityRestSharpTests : IDisposable
 		Assert.True(result.Success);
 		Assert.NotNull(result.Data);
 		Assert.Equal(5, result.Data.Id);
-		Assert.Equal("Bob R.", result.Data.PrivateName);
-	}
-
-	[Fact]
-	public async Task GetMemberAsync_Should_Append_Expand_Param()
-	{
-		_mockHandler.SetupResponse("/members/5", HttpStatusCode.OK, new
-		{
-			success = true,
-			data = new { id = 5, private_name = "Bob R." }
-		});
-
-		await _client.GetMemberAsync(5, expandHomeGroup: true);
-
-		var url = _mockHandler.LastRequest!.RequestUri!.ToString();
-		Assert.True(url.Contains("expand=home_group", StringComparison.Ordinal));
+		Assert.Equal("Bob R.", result.Data.AnonymousName);
 	}
 
 	#endregion
@@ -555,7 +524,7 @@ public class UnityRestSharpTests : IDisposable
 		_mockHandler.SetupResponse("/members/5/update", HttpStatusCode.OK, new
 		{
 			success = true,
-			data = new { id = 5, private_name = "Bob R.", anonymous_name = "Updated Bob", email = "bob@test.com" }
+			data = new { id = 5, anonymous_name = "Updated Bob", personal_email = "bob@test.com" }
 		});
 
 		var updateRequest = new UpdateMemberRequest
@@ -615,7 +584,7 @@ public class UnityRestSharpTests : IDisposable
 		_mockHandler.SetupResponse("/members/1/update", HttpStatusCode.OK, new
 		{
 			success = true,
-			data = new { id = 1, private_name = "Test" }
+			data = new { id = 1, anonymous_name = "Test" }
 		});
 
 		var updateRequest = new UpdateMemberRequest

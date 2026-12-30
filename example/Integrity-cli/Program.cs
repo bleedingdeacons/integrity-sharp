@@ -184,7 +184,7 @@ if (members.Success && members.Data != null)
 	Console.WriteLine($"Found {members.Data.Count} members");
 	foreach (var member in members.Data)
 	{
-		Console.WriteLine($"  - {member.AnonymousName} ({member.Email}) - GSR: {member.IsGsr}, Updated: {Fmt(member.Updated)}");
+		Console.WriteLine($"  - {member.AnonymousName} ({member.PersonalEmail}) - GSR: {member.IsGsr}, Updated: {Fmt(member.Updated)}");
 	}
 }
 else
@@ -204,42 +204,12 @@ if (gsrMembers.Success && gsrMembers.Data != null)
 	Console.WriteLine($"Found {gsrs.Count} GSR members out of {gsrMembers.Data.Count} total");
 	foreach (var member in gsrs)
 	{
-		Console.WriteLine($"  - {member.AnonymousName} ({member.Email})");
+		Console.WriteLine($"  - {member.AnonymousName} ({member.PersonalEmail})");
 	}
 }
 else
 {
 	Console.WriteLine($"Error: {gsrMembers.Error?.Code} - {gsrMembers.Error?.Message}");
-}
-
-Console.WriteLine();
-
-// Members with Expanded Home Group
-Console.WriteLine("=== MEMBERS WITH EXPANDED HOME GROUP ===");
-var membersExpanded = await client.GetMembersAsync(expandHomeGroup: true).ConfigureAwait(false);
-Console.WriteLine($"Status Code: {membersExpanded.StatusCode}");
-if (membersExpanded.Success && membersExpanded.Data != null)
-{
-	Console.WriteLine($"Found {membersExpanded.Data.Count} members");
-	foreach (var member in membersExpanded.Data.Take(5))
-	{
-		if (member.HasExpandedHomeGroup && member.HomeGroup != null)
-		{
-			Console.WriteLine($"  - {member.AnonymousName} (GSR: {member.IsGsr})");
-			Console.WriteLine($"    Home Group: {member.HomeGroup.Title}");
-			Console.WriteLine($"    Group Email: {member.HomeGroup.Email}");
-			Console.WriteLine($"    Group Email (Dedicated): {member.HomeGroup.Email})");
-			Console.WriteLine($"    Group Meetings: {member.HomeGroup.MeetingIds.Count}");
-		}
-		else
-		{
-			Console.WriteLine($"  - {member.AnonymousName} (Home Group ID: {member.HomeGroupId}, Name: {member.HomeGroupName}, GSR: {member.IsGsr})");
-		}
-	}
-}
-else
-{
-	Console.WriteLine($"Error: {membersExpanded.Error?.Code} - {membersExpanded.Error?.Message}");
 }
 
 Console.WriteLine();
@@ -613,7 +583,7 @@ if (intergroupMeetings.Success && intergroupMeetings.Data?.Count > 0
 	if (registerResult.Success && registerResult.Data != null)
 	{
 		Console.WriteLine($"  Registered: {registerResult.Data.Registered}");
-		Console.WriteLine($"  Member: {registerResult.Data.MemberName} (ID: {registerResult.Data.MemberId})");
+		Console.WriteLine($"  Member: {registerResult.Data.MemberId}");
 		Console.WriteLine($"  Group ID: {registerResult.Data.GroupId}");
 		Console.WriteLine($"  Meeting ID: {registerResult.Data.IntergroupMeetingId}");
 		Console.WriteLine($"  Meeting/Group: {registerResult.Data.MeetingGroup}");

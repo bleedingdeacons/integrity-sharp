@@ -36,7 +36,6 @@ public interface IUnityReader
 		int perPage = 100,
 		string? search = null,
 		int? homeGroupId = null,
-		bool expandHomeGroup = false,
 		CancellationToken cancellationToken = default);
 
 	/// <inheritdoc cref="UnityRestSharp.GetIntergroupMeetingsAsync"/>
