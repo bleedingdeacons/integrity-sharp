@@ -19,19 +19,9 @@ namespace TheBleedingDeacons.Unity.Models
 		public int IntergroupMeetingId { get; init; }
 
 		/// <summary>
-		/// Gets the display label of the intergroup meeting.
-		/// </summary>
-		public string MeetingLabel { get; init; } = string.Empty;
-
-		/// <summary>
 		/// Gets the identifier of the member (GSR) involved in the registration.
 		/// </summary>
 		public int MemberId { get; init; }
-
-		/// <summary>
-		/// Gets the name of the member (GSR) involved in the registration.
-		/// </summary>
-		public string MemberName { get; init; } = string.Empty;
 
 		/// <summary>
 		/// Gets the identifier of the group being registered.

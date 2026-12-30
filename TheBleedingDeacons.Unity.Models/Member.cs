@@ -20,19 +20,9 @@ namespace TheBleedingDeacons.Unity.Models
 		public int Id { get; init; }
 
 		/// <summary>
-		/// Gets the member's private (full) name.
-		/// </summary>
-		public string PrivateName { get; init; } = string.Empty;
-
-		/// <summary>
 		/// Gets the member's anonymous (public-facing) name.
 		/// </summary>
 		public string AnonymousName { get; init; } = string.Empty;
-
-		/// <summary>
-		/// Gets the member's primary email address.
-		/// </summary>
-		public string Email { get; init; } = string.Empty;
 
 		/// <summary>
 		/// Gets the member's personal email address.
@@ -95,12 +85,6 @@ namespace TheBleedingDeacons.Unity.Models
 		public string HomeGroupName { get; init; } = string.Empty;
 
 		/// <summary>
-		/// Full home group object (when expand=home_group is used).
-		/// This will be populated when the API returns home_group.
-		/// </summary>
-		public Group? HomeGroup { get; init; }
-
-		/// <summary>
 		/// Gets a value indicating whether the member is a General Service Representative (GSR).
 		/// </summary>
 		public bool IsGsr { get; init; }
@@ -145,11 +129,5 @@ namespace TheBleedingDeacons.Unity.Models
 		/// </para>
 		/// </summary>
 		public GdprCompliance? GdprCompliance { get; init; }
-
-		/// <summary>
-		/// Gets whether this member has expanded home group data.
-		/// </summary>
-		[JsonIgnore]
-		public bool HasExpandedHomeGroup => HomeGroup != null;
 	}
 }
