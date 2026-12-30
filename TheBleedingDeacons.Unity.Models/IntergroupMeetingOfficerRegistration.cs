@@ -13,11 +13,6 @@ namespace TheBleedingDeacons.Unity.Models
 		public int IntergroupMeetingId { get; init; }
 
 		/// <summary>
-		/// Gets the display label of the intergroup meeting.
-		/// </summary>
-		public string MeetingLabel { get; init; } = string.Empty;
-
-		/// <summary>
 		/// Gets the identifier of the officer (member).
 		/// </summary>
 		public int OfficerId { get; init; }
