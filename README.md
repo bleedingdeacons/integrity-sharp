@@ -57,6 +57,18 @@ Alternatively, every release also attaches the `.nupkg` to its
 Download it into a folder and add that folder as a package source — no token
 required.
 
+## Interfaces
+
+`UnityRestSharp` does everything. Code that uses only part of it can ask for that
+part, and be tested with a small fake:
+
+| Interface | For |
+| --- | --- |
+| `IUnityReader` | Reading the lists a local copy is filled from |
+| `IMemberWriter` | Creating and changing members, and recording consent |
+| `IAttendanceWriter` | Registering groups and officers at an intergroup meeting |
+| `IUnityWriter` | Both writers as one, so that everything goes to the same site |
+
 ## Releasing
 
 `ci.yml` runs on every push and PR to `main`. `release.yml` runs on a version tag:
@@ -165,6 +177,21 @@ dotnet test --project TheBleedingDeacons.Unity.Tests/TheBleedingDeacons.Unity.Te
 # Build & run the example CLI
 dotnet run --project example/Integrity-cli/Integrity-cli.csproj
 ```
+
+### The API contract
+
+`TheBleedingDeacons.Unity.Tests/Fixtures` holds one JSON file per request: the
+request, and Integrity's whole answer. The files are copied from
+`tests/fixtures/contract` in the
+[plugin](https://github.com/bleedingdeacons/integrity), whose own tests compare
+them with what its controllers send. `ContractTests` checks that the client
+sends each request, and that every field of the answer is read. Where the
+models and the answers differ today is listed in the test, so a new difference
+fails, and so does fixing an old one without taking it off the list.
+
+Do not edit the files here: change them in the plugin and copy the folder over.
+One test compares the two copies. It needs the plugin checked out beside this
+repository (`../integrity`), so it is skipped in CI.
 
 ## License
 

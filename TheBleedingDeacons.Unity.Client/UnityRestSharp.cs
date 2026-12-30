@@ -13,7 +13,7 @@ namespace TheBleedingDeacons.Unity.Client;
 /// Client for the Integrity WordPress API.
 /// Provides secure access to Groups, Meetings, Positions, Members, and Intergroup Meetings from the Unity plugin.
 /// </summary>
-public sealed class UnityRestSharp : IDisposable
+public sealed class UnityRestSharp : IUnityReader, IUnityWriter, IDisposable
 {
 	private readonly HttpClient _httpClient;
 	private readonly string _baseUrl;
