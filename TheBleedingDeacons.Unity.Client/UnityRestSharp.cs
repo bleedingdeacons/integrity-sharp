@@ -672,11 +672,10 @@ public sealed class UnityRestSharp : IUnityReader, IUnityWriter, IDisposable
 					};
 				}
 
-				var errorResponse = JsonSerializer.Deserialize<ApiErrorResponse>(content, _jsonOptions);
 				return new ApiResponse<T>
 				{
 					Success = false,
-					Error = errorResponse?.Error ?? new ApiError
+					Error = ReadErrorResponse(content) ?? new ApiError
 					{
 						Code = "unknown_error",
 						Message = $"HTTP {statusCode}: {response.ReasonPhrase}"
@@ -807,11 +806,10 @@ public sealed class UnityRestSharp : IUnityReader, IUnityWriter, IDisposable
 					};
 				}
 
-				var errorResponse = JsonSerializer.Deserialize<ApiErrorResponse>(content, _jsonOptions);
 				return new ApiResponse<T>
 				{
 					Success = false,
-					Error = errorResponse?.Error ?? new ApiError
+					Error = ReadErrorResponse(content) ?? new ApiError
 					{
 						Code = "unknown_error",
 						Message = $"HTTP {statusCode}: {response.ReasonPhrase}"
@@ -1062,6 +1060,17 @@ public sealed class UnityRestSharp : IUnityReader, IUnityWriter, IDisposable
 			StatusCode = status,
 			RateLimit = rateLimit
 		};
+	}
+
+	/// <summary>
+	/// Reads the error in the answer to a single request, in either shape
+	/// <see cref="ReadError"/> knows. Null when the answer names no error.
+	/// </summary>
+	private ApiError? ReadErrorResponse(string content)
+	{
+		var root = JsonSerializer.Deserialize<JsonElement>(content, _jsonOptions);
+
+		return root.Deserialize<ApiErrorResponse>(_jsonOptions)?.Error ?? ReadError(root);
 	}
 
 	/// <summary>

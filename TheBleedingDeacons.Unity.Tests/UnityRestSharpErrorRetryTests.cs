@@ -36,6 +36,10 @@ public class UnityRestSharpErrorRetryTests : IDisposable
 
 	private static readonly Dictionary<string, string> ImmediateRetry = new(StringComparer.Ordinal) { ["Retry-After"] = "0" };
 
+	/// <summary>The permission check's answer: a WordPress error, not Integrity's envelope.</summary>
+	private const string PermissionRefusal =
+		"""{"code":"insufficient_permissions","message":"This API key does not have permission","data":{"status":403}}""";
+
 	// ── GET error branches ──────────────────────────────────────────────────
 	[Theory]
 	[InlineData(HttpStatusCode.BadRequest)]
@@ -52,6 +56,32 @@ public class UnityRestSharpErrorRetryTests : IDisposable
 		Assert.False(result.Success);
 		Assert.Equal("denied", result.Error?.Code);
 		Assert.Equal((int)status, result.StatusCode);
+	}
+
+	[Fact]
+	public async Task GetGroups_RefusedByPermissionCheck_ReturnsItsCodeAndMessage()
+	{
+		_mockHandler.SetupResponse("/groups", HttpStatusCode.Forbidden, PermissionRefusal);
+
+		var result = await _client.GetGroupsAsync();
+
+		Assert.False(result.Success);
+		Assert.Equal("insufficient_permissions", result.Error?.Code);
+		Assert.Equal("This API key does not have permission", result.Error?.Message);
+		Assert.Equal(403, result.StatusCode);
+	}
+
+	[Theory]
+	[InlineData("[]")]
+	[InlineData("""{"error":"blocked"}""")]
+	[InlineData("")]
+	public async Task GetGroups_ErrorBodyInNeitherShape_ReturnsParseError(string body)
+	{
+		_mockHandler.SetupResponse("/groups", HttpStatusCode.BadRequest, body);
+
+		var result = await _client.GetGroupsAsync();
+
+		Assert.Equal("parse_error", result.Error?.Code);
 	}
 
 	[Fact]
@@ -121,6 +151,19 @@ public class UnityRestSharpErrorRetryTests : IDisposable
 		Assert.False(result.Success);
 		Assert.Equal("validation", result.Error?.Code);
 		Assert.Equal((int)status, result.StatusCode);
+	}
+
+	[Fact]
+	public async Task CreateMember_RefusedByPermissionCheck_ReturnsItsCodeAndMessage()
+	{
+		_mockHandler.SetupResponse("/members/create", HttpStatusCode.Forbidden, PermissionRefusal);
+
+		var result = await _client.CreateMemberAsync(new CreateMemberRequest { AnonymousName = "John D" });
+
+		Assert.False(result.Success);
+		Assert.Equal("insufficient_permissions", result.Error?.Code);
+		Assert.Equal("This API key does not have permission", result.Error?.Message);
+		Assert.Equal(403, result.StatusCode);
 	}
 
 	[Fact]
