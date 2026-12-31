@@ -161,11 +161,10 @@ public sealed class ContractTests : IDisposable
 
 	/// <summary>
 	/// A refusal by the permission check is a WordPress error, not one in
-	/// Integrity's envelope, and a single request does not read its code. A
-	/// batch does. Recorded as it is, not as it should be.
+	/// Integrity's envelope.
 	/// </summary>
 	[Fact]
-	public async Task A_Refused_Key_Is_Reported_Without_Its_Code()
+	public async Task A_Refused_Key_Is_Reported_With_Its_Code()
 	{
 		var fixture = Load("missing-api-key");
 		Answer(fixture);
@@ -173,8 +172,8 @@ public sealed class ContractTests : IDisposable
 		var actual = await _client.GetPositionsAsync(page: 1, perPage: 500);
 
 		Assert.Equal((int)fixture["response"]!["status"]!, actual.StatusCode);
-		Assert.Equal("missing_api_key", (string?)fixture["response"]!["body"]!["code"]);
-		Assert.Equal("unknown_error", actual.Error!.Code);
+		Assert.Equal("missing_api_key", actual.Error!.Code);
+		Assert.Equal((string?)fixture["response"]!["body"]!["message"], actual.Error.Message);
 	}
 
 	[Fact]
